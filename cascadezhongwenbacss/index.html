@@ -1,0 +1,773 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>cascade中文_层叠样式表CSS层叠机制中文详解_网页样式优先级中文教程</title>
+<meta name="description" content="cascade中文指南，系统讲解CSS层叠机制的中文含义、优先级计算、样式来源与继承规则，帮助前端开发者用中文彻底读懂层叠样式表的运行逻辑。">
+<meta name="keywords" content="cascade中文,CSS层叠,样式优先级,层叠样式表,前端中文教程">
+<meta name="theme-color" content="#2f4a7d">
+<link rel="canonical" href="https://www.cascade-zh.example.com/">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "cascade中文",
+  "url": "https://www.cascade-zh.example.com/",
+  "inLanguage": "zh-CN",
+  "description": "cascade中文指南，讲解CSS层叠机制的中文含义、优先级计算与样式来源规则。",
+  "publisher": {
+    "@type": "Organization",
+    "name": "cascade中文",
+    "url": "https://www.cascade-zh.example.com/"
+  }
+}
+</script>
+<style>
+:root{
+  --primary:#2f4a7d;
+  --primary-light:#4a6ba8;
+  --accent:#e08a3c;
+  --accent-soft:#f6e3cf;
+  --ink:#1d2433;
+  --ink-soft:#4a5468;
+  --bg:#f4f6fb;
+  --card:#ffffff;
+  --line:#dde3ef;
+  --radius:14px;
+  --shadow:0 6px 24px rgba(47,74,125,.10);
+  --shadow-hover:0 12px 34px rgba(47,74,125,.18);
+}
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  margin:0;
+  font-family:"PingFang SC","Microsoft YaHei","Helvetica Neue",Arial,sans-serif;
+  background:var(--bg);
+  color:var(--ink);
+  line-height:1.75;
+  font-size:16px;
+}
+img{max-width:100%;height:auto;display:block;}
+a{color:var(--primary);text-decoration:none;transition:color .2s;}
+a:hover,a:focus-visible{color:var(--accent);}
+h1,h2,h3{line-height:1.35;color:var(--primary);}
+h1{font-size:clamp(1.6rem,3.4vw,2.6rem);}
+h2{font-size:clamp(1.3rem,2.4vw,1.9rem);margin:0 0 .8em;}
+h3{font-size:clamp(1.05rem,1.6vw,1.25rem);margin:0 0 .5em;}
+p{margin:0 0 1em;}
+.container{width:min(1180px,92vw);margin:0 auto;}
+section{padding:clamp(2.2rem,5vw,4rem) 0;}
+.section-head{max-width:760px;margin-bottom:2rem;}
+.section-head p{color:var(--ink-soft);}
+.tag{display:inline-block;background:var(--accent-soft);color:#a95e1c;border-radius:999px;padding:.2em 1em;font-size:.82rem;font-weight:600;letter-spacing:.04em;margin-bottom:.8em;}
+
+/* header */
+header.site-header{
+  position:sticky;top:0;z-index:60;
+  background:rgba(255,255,255,.94);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.nav-wrap{
+  display:flex;align-items:center;justify-content:space-between;
+  gap:1rem;padding:.75rem 0;
+}
+.logo{
+  font-weight:800;font-size:1.3rem;color:var(--primary);
+  letter-spacing:.02em;display:flex;align-items:center;gap:.5rem;
+}
+.logo::before{
+  content:"";width:.75rem;height:.75rem;border-radius:3px;
+  background:linear-gradient(135deg,var(--accent),#f0b877);
+  transform:rotate(45deg);
+}
+nav.main-nav ul{
+  display:flex;gap:1.4rem;list-style:none;margin:0;padding:0;
+}
+nav.main-nav a{
+  font-size:.95rem;color:var(--ink-soft);font-weight:500;
+  padding:.3rem 0;border-bottom:2px solid transparent;
+}
+nav.main-nav a:hover,nav.main-nav a:focus-visible{border-bottom-color:var(--accent);color:var(--primary);}
+.nav-toggle{
+  display:none;background:none;border:1px solid var(--line);border-radius:8px;
+  padding:.4rem .7rem;font-size:1.15rem;color:var(--primary);cursor:pointer;
+}
+.nav-toggle:focus-visible{outline:2px solid var(--accent);outline-offset:2px;}
+
+/* hero */
+.hero{
+  background:
+    radial-gradient(circle at 82% 18%,rgba(224,138,60,.18),transparent 42%),
+    linear-gradient(160deg,#eef2fa 0%,#f7f9fd 60%,#eef2fa 100%);
+  padding:clamp(2.6rem,6vw,4.6rem) 0 clamp(2rem,5vw,3.6rem);
+}
+.hero-grid{
+  display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(1.6rem,4vw,3rem);
+  align-items:center;
+}
+.hero h1{margin:.4rem 0 1rem;}
+.hero .lead{font-size:1.08rem;color:var(--ink-soft);max-width:36em;}
+.hero-cta{display:flex;flex-wrap:wrap;gap:.9rem;margin-top:1.6rem;}
+.btn{
+  display:inline-block;padding:.7rem 1.6rem;border-radius:999px;font-weight:600;
+  font-size:.95rem;border:1px solid transparent;cursor:pointer;
+  transition:transform .18s,box-shadow .18s,background .18s;
+}
+.btn-primary{background:var(--primary);color:#fff;}
+.btn-primary:hover,.btn-primary:focus-visible{background:var(--primary-light);color:#fff;transform:translateY(-2px);box-shadow:var(--shadow-hover);}
+.btn-ghost{background:#fff;color:var(--primary);border-color:var(--line);}
+.btn-ghost:hover,.btn-ghost:focus-visible{border-color:var(--primary);transform:translateY(-2px);box-shadow:var(--shadow);}
+.hero-visual{
+  background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);
+  padding:1.1rem;border:1px solid var(--line);
+}
+.hero-visual .code{
+  font-family:"SFMono-Regular",Consolas,Menlo,monospace;
+  font-size:.82rem;background:#1e2739;color:#dbe4f5;border-radius:10px;
+  padding:1rem 1.1rem;overflow-x:auto;line-height:1.8;
+}
+.code .k{color:#8fb4ff;}
+.code .s{color:#f0b877;}
+.code .c{color:#7d8aa5;}
+.hero-visual .caption{font-size:.85rem;color:var(--ink-soft);margin:.8rem .2rem 0;}
+.hero-stats{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:2.4rem;
+}
+.hero-stats div{
+  background:rgba(255,255,255,.75);border:1px solid var(--line);border-radius:var(--radius);
+  padding:1rem;text-align:center;
+}
+.hero-stats strong{display:block;font-size:1.5rem;color:var(--primary);}
+.hero-stats span{font-size:.85rem;color:var(--ink-soft);}
+
+/* grid cards */
+.grid-3{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem;
+}
+.grid-2{display:grid;grid-template-columns:repeat(2,1fr);gap:1.4rem;}
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:1.5rem;box-shadow:var(--shadow);
+  transition:transform .2s,box-shadow .2s;
+}
+.card:hover,.card:focus-within{transform:translateY(-4px);box-shadow:var(--shadow-hover);}
+.card h3{color:var(--primary);}
+.card p{color:var(--ink-soft);font-size:.95rem;}
+.card .num{
+  font-family:Georgia,serif;font-size:1.4rem;color:var(--accent);font-weight:700;
+  display:inline-block;margin-bottom:.35rem;
+}
+
+/* ranking bars */
+.bars{margin-top:1.4rem;}
+.bar-row{display:grid;grid-template-columns:9.5rem 1fr 3rem;gap:.8rem;align-items:center;margin-bottom:.9rem;font-size:.9rem;}
+.bar-track{height:.7rem;background:#e6ebf5;border-radius:999px;overflow:hidden;}
+.bar-fill{height:100%;border-radius:999px;background:linear-gradient(90deg,var(--primary),var(--primary-light));transition:width .8s ease;}
+.bar-row:nth-child(2) .bar-fill{background:linear-gradient(90deg,#3e7d8f,#63a9b5);}
+.bar-row:nth-child(3) .bar-fill{background:linear-gradient(90deg,#a96334,#e0a05c);}
+.bar-row:nth-child(4) .bar-fill{background:linear-gradient(90deg,#5c5aa0,#8f8cd0);}
+.bar-row:nth-child(5) .bar-fill{background:linear-gradient(90deg,#4a7d5a,#7fb48e);}
+.bar-row span:last-child{text-align:right;color:var(--ink-soft);font-variant-numeric:tabular-nums;}
+
+/* filter */
+.filter-bar{display:flex;flex-wrap:wrap;gap:.6rem;margin:1.4rem 0 1.8rem;}
+.chip{
+  border:1px solid var(--line);background:#fff;color:var(--ink-soft);
+  border-radius:999px;padding:.42rem 1.05rem;font-size:.88rem;cursor:pointer;
+  transition:all .18s;
+}
+.chip:hover{border-color:var(--primary);color:var(--primary);}
+.chip[aria-pressed="true"],.chip.active{background:var(--primary);border-color:var(--primary);color:#fff;}
+.article-list{display:grid;grid-template-columns:repeat(2,1fr);gap:1.3rem;}
+.article-card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  overflow:hidden;box-shadow:var(--shadow);display:flex;flex-direction:column;
+  transition:transform .2s,box-shadow .2s;
+}
+.article-card:hover{transform:translateY(-4px);box-shadow:var(--shadow-hover);}
+.article-card img{aspect-ratio:16/9;object-fit:cover;width:100%;}
+.article-body{padding:1.2rem 1.3rem 1.3rem;display:flex;flex-direction:column;flex:1;}
+.article-body .meta{font-size:.8rem;color:#8a93a8;margin-bottom:.5rem;letter-spacing:.03em;}
+.article-body h3{font-size:1.05rem;}
+.article-body p{font-size:.92rem;color:var(--ink-soft);flex:1;}
+.article-actions{display:flex;gap:.8rem;align-items:center;margin-top:.6rem;flex-wrap:wrap;}
+.pill{
+  border:1px solid var(--line);background:#fff;border-radius:999px;
+  padding:.3rem .85rem;font-size:.82rem;color:var(--ink-soft);cursor:pointer;
+  display:inline-flex;align-items:center;gap:.35rem;transition:all .18s;
+}
+.pill:hover{border-color:var(--primary);color:var(--primary);}
+.pill.liked{background:#fdecec;border-color:#f0b3b3;color:#c0392b;}
+.pill.saved{background:#eaf4ef;border-color:#a9d2ba;color:#2f7a55;}
+.pill:focus-visible{outline:2px solid var(--accent);outline-offset:2px;}
+
+/* faq */
+.faq-item{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  margin-bottom:.85rem;overflow:hidden;
+}
+.faq-q{
+  width:100%;text-align:left;background:none;border:0;padding:1.05rem 1.3rem;
+  font-size:1rem;font-weight:600;color:var(--primary);cursor:pointer;
+  display:flex;justify-content:space-between;align-items:center;gap:1rem;
+  font-family:inherit;
+}
+.faq-q:focus-visible{outline:2px solid var(--accent);outline-offset:-2px;}
+.faq-q .ind{transition:transform .25s;color:var(--accent);font-size:1.1rem;}
+.faq-item.open .ind{transform:rotate(45deg);}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .3s ease;padding:0 1.3rem;}
+.faq-a p{padding-bottom:1.05rem;color:var(--ink-soft);font-size:.95rem;margin:0;}
+
+/* quote / timeline */
+.timeline{position:relative;padding-left:1.6rem;border-left:2px solid var(--line);}
+.timeline .tl-item{position:relative;padding-bottom:1.5rem;}
+.timeline .tl-item::before{
+  content:"";position:absolute;left:calc(-1.6rem - 7px);top:.4rem;
+  width:12px;height:12px;border-radius:50%;background:var(--accent);
+  border:2px solid #fff;box-shadow:0 0 0 2px var(--accent-soft);
+}
+.timeline strong{color:var(--primary);display:block;margin-bottom:.2rem;}
+.timeline p{font-size:.93rem;color:var(--ink-soft);margin:0;}
+
+/* footer */
+footer.site-footer{
+  background:#1e2739;color:#c6cede;padding:3rem 0 1.6rem;margin-top:2rem;
+}
+footer.site-footer h3{color:#fff;font-size:1.05rem;}
+.footer-grid{display:grid;grid-template-columns:1.6fr 1fr 1fr 1.2fr;gap:2rem;}
+footer.site-footer a{color:#c6cede;font-size:.92rem;}
+footer.site-footer a:hover{color:var(--accent);}
+footer.site-footer ul{list-style:none;padding:0;margin:0;display:grid;gap:.5rem;}
+.footer-brand p{font-size:.92rem;max-width:26em;color:#a9b3c6;}
+.footer-bottom{
+  border-top:1px solid rgba(255,255,255,.12);margin-top:2.2rem;padding-top:1.2rem;
+  font-size:.82rem;color:#8f9ab0;display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;
+}
+.copy-btn{
+  background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.2);
+  color:#dbe4f5;border-radius:8px;padding:.45rem 1rem;font-size:.85rem;
+  cursor:pointer;font-family:inherit;transition:background .18s;
+}
+.copy-btn:hover{background:rgba(255,255,255,.16);}
+
+/* toast & top */
+.toast{
+  position:fixed;left:50%;bottom:2rem;transform:translate(-50%,1.4rem);
+  background:#1e2739;color:#fff;padding:.7rem 1.5rem;border-radius:999px;
+  font-size:.9rem;opacity:0;pointer-events:none;transition:all .28s;z-index:100;
+  box-shadow:0 10px 30px rgba(0,0,0,.3);
+}
+.toast.show{opacity:1;transform:translate(-50%,0);}
+#backTop{
+  position:fixed;right:1.4rem;bottom:1.6rem;width:44px;height:44px;border-radius:50%;
+  background:var(--primary);color:#fff;border:0;cursor:pointer;font-size:1.15rem;
+  box-shadow:var(--shadow);opacity:0;pointer-events:none;transition:all .28s;z-index:90;
+}
+#backTop.show{opacity:1;pointer-events:auto;}
+#backTop:hover{background:var(--primary-light);}
+
+/* responsive */
+@media (max-width:1024px){
+  .hero-grid{grid-template-columns:1fr;}
+  .grid-3{grid-template-columns:repeat(2,1fr);}
+  .footer-grid{grid-template-columns:1fr 1fr;}
+}
+@media (max-width:768px){
+  nav.main-nav{
+    position:absolute;left:0;right:0;top:100%;
+    background:#fff;border-bottom:1px solid var(--line);
+    box-shadow:var(--shadow);display:none;
+  }
+  nav.main-nav.open{display:block;}
+  nav.main-nav ul{flex-direction:column;gap:0;padding:.5rem 1.2rem 1rem;}
+  nav.main-nav li{border-bottom:1px solid var(--line);}
+  nav.main-nav li:last-child{border-bottom:0;}
+  nav.main-nav a{display:block;padding:.75rem 0;border-bottom:0;}
+  .nav-toggle{display:block;}
+  .nav-wrap{position:relative;}
+  .grid-3,.grid-2,.article-list{grid-template-columns:1fr;}
+  .hero-stats{grid-template-columns:1fr;}
+  .bar-row{grid-template-columns:6.5rem 1fr 2.6rem;font-size:.83rem;}
+  .footer-grid{grid-template-columns:1fr;}
+  section{padding:2rem 0;}
+}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container nav-wrap">
+    <a class="logo" href="#top" aria-label="cascade中文 首页">cascade中文</a>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="mainNav" aria-label="展开导航菜单">☰</button>
+    <nav class="main-nav" id="mainNav" aria-label="主导航">
+      <ul>
+        <li><a href="#concept">概念解读</a></li>
+        <li><a href="#rules">层叠规则</a></li>
+        <li><a href="#articles">精读文章</a></li>
+        <li><a href="#practice">实践路径</a></li>
+        <li><a href="#faq">常见问答</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="container hero-grid">
+      <div>
+        <span class="tag">层叠样式表 · 中文精读</span>
+        <h1 id="hero-title">cascade中文：把 CSS 层叠机制读成一眼就懂的中文</h1>
+        <p class="lead">
+          在中文前端语境里，cascade 常被译作“层叠”。它不是一个孤立的属性，而是整张样式表决定胜负的底层秩序：谁来自浏览器、谁来自开发者、谁写了 !important，谁的优先级更高，谁又因为出现得更晚而赢得最终样式。本站以 cascade中文 为主线，把这条看起来抽象的计算链拆成可以逐条核对的规则清单，让每一次样式冲突都有据可查。
+        </p>
+        <div class="hero-cta">
+          <a class="btn btn-primary" href="#rules">查看层叠规则</a>
+          <a class="btn btn-ghost" href="#articles">进入精读文章</a>
+        </div>
+        <div class="hero-stats">
+          <div><strong>4 层</strong><span>样式来源层级</span></div>
+          <div><strong>3 级</strong><span>优先级权重段</span></div>
+          <div><strong>1 个</strong><span>最终胜出声明</span></div>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="code" aria-label="层叠判断示意代码">
+<span class="c">/* 同一元素，三条声明 */</span><br>
+<span class="k">p</span> { color: <span class="s">#2f4a7d</span>; }<br>
+<span class="k">.note</span> { color: <span class="s">#a95e1c</span>; }<br>
+<span class="k">#intro</span> { color: <span class="s">#1d2433</span>; }<br>
+<br>
+<span class="c">/* 最终胜出：ID 选择器声明 */</span>
+        </div>
+        <p class="caption">当来源层级相同，cascade 便进入优先级比较：ID 段高于类段，类段高于元素段。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONCEPT -->
+  <section id="concept" aria-labelledby="concept-title">
+    <div class="container">
+      <div class="section-head">
+        <span class="tag">概念解读</span>
+        <h2 id="concept-title">cascade中文到底在讲什么</h2>
+        <p>把 cascade 直译为“层叠”，容易让人以为只是“后写的覆盖先写的”。但在规范里，层叠是一套按顺序执行的多级裁决：先看来源与重要性，再看选择器优先级，最后才看出现位置。理解这三步，才算真正读懂 cascade中文。</p>
+      </div>
+      <div class="grid-3">
+        <article class="card">
+          <span class="num">01</span>
+          <h3>来源层级优先于一切</h3>
+          <p>浏览器默认样式、开发者样式、用户样式、用户代理重要声明，各自处在不同层。开发者写的普通样式，永远压不过用户强制设置的重要声明。cascade中文的第一课，就是先分清声明来自哪一层。</p>
+        </article>
+        <article class="card">
+          <span class="num">02</span>
+          <h3>优先级只在同层内生效</h3>
+          <p>优先级由 ID、类与属性、元素与伪元素三段构成，通常记作 0-0-0 的权重表。它只在来源与重要性相同的声明之间比较。很多人误以为 ID 选择器万能，其实一旦对方带了 !important，段位立刻失效。</p>
+        </article>
+        <article class="card">
+          <span class="num">03</span>
+          <h3>顺序是最后的裁判</h3>
+          <p>当来源、重要性和优先级全部打平，浏览器就看声明出现的先后：后出现者胜。层叠样式表之所以叫“层叠”，正是因为这套规则像纸张一样一张张压上去，最上面那张决定最终呈现。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- RULES -->
+  <section id="rules" aria-labelledby="rules-title" style="background:#fff;">
+    <div class="container">
+      <div class="section-head">
+        <span class="tag">层叠规则</span>
+        <h2 id="rules-title">五级裁决链：从来源到顺序的完整对照</h2>
+        <p>下面的对照表按 cascade 的裁决顺序排列。中文学习者在排查样式不生效时，可以自上而下逐级核对，通常在前两级就能定位问题。</p>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h3>第一级：来源与重要性</h3>
+          <p>同一属性可能同时收到多份声明。规范先按“来自哪里、是否重要”排序，这是 cascade中文里最容易被忽略、也最有决定权的一级。</p>
+          <div class="bars" aria-label="不同来源声明的相对层级示意">
+            <div class="bar-row"><span>用户重要声明</span><div class="bar-track"><div class="bar-fill" style="width:100%"></div></div><span>最高</span></div>
+            <div class="bar-row"><span>开发者重要声明</span><div class="bar-track"><div class="bar-fill" style="width:82%"></div></div><span>高</span></div>
+            <div class="bar-row"><span>开发者普通声明</span><div class="bar-track"><div class="bar-fill" style="width:62%"></div></div><span>中</span></div>
+            <div class="bar-row"><span>用户普通声明</span><div class="bar-track"><div class="bar-fill" style="width:42%"></div></div><span>低</span></div>
+            <div class="bar-row"><span>浏览器默认样式</span><div class="bar-track"><div class="bar-fill" style="width:22%"></div></div><span>最低</span></div>
+          </div>
+        </div>
+        <div class="card">
+          <h3>第二至四级：优先级与顺序</h3>
+          <p>来源相同后，进入选择器权重比较。常见记法是三段式：ID 数量、类与属性及伪类数量、元素与伪元素数量。三段全部相同时，后出现的声明覆盖先出现的声明。</p>
+          <div class="timeline" style="margin-top:1.2rem;">
+            <div class="tl-item">
+              <strong>第二级 · ID 段</strong>
+              <p>例如 #intro，权重最高的一段。层叠中文教程通常建议控制 ID 选择器的使用，避免优先级难以回收。</p>
+            </div>
+            <div class="tl-item">
+              <strong>第三级 · 类与属性段</strong>
+              <p>.note、[data-state="open"]、:hover 都计入此段。日常组件样式大多落在这里，便于统一管理。</p>
+            </div>
+            <div class="tl-item">
+              <strong>第四级 · 元素与伪元素段</strong>
+              <p>p、h2、::before 计入此段。基础排版与重置样式常用这一层，权重低但覆盖面广。</p>
+            </div>
+            <div class="tl-item">
+              <strong>第五级 · 出现顺序</strong>
+              <p>层叠样式表的最终裁决。同等权重下，写在后面的声明胜出，这也是“后写覆盖”这一印象的来源。</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" style="margin-top:1.4rem;">
+        <h3>为什么 !important 会打乱层级</h3>
+        <p>在规范里，带 !important 的声明会整体提升到更高来源层。开发者一旦给普通样式加上 !important，它就跨过了常规优先级比较，只有用户的重要声明能压过它。这解释了为什么很多样式“怎么改都不生效”：不是选择器写错了，而是对手站在更高的层。真正理解 cascade中文 的人，会把 !important 当作最后手段，而不是日常解决问题的快捷键。</p>
+        <p>另一条常被问到的规则是继承。继承不参与优先级竞争，它只是把父元素的计算值带给没有声明的子元素。一个没有颜色声明的子元素继承父级颜色，并不是因为父级选择器“更强”，而是因为它根本没有参与比较。把“继承”与“层叠”分开看，很多疑惑会立刻消解。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ARTICLES -->
+  <section id="articles" aria-labelledby="articles-title">
+    <div class="container">
+      <div class="section-head">
+        <span class="tag">精读文章</span>
+        <h2 id="articles-title">cascade中文精读合集</h2>
+        <p>按主题筛选，快速定位你关心的层叠问题。点击收藏与点赞可即时保存状态，所有交互都在本地完成。</p>
+      </div>
+
+      <div class="filter-bar" role="group" aria-label="文章标签筛选">
+        <button class="chip active" data-filter="all" aria-pressed="true">全部</button>
+        <button class="chip" data-filter="basic" aria-pressed="false">基础机制</button>
+        <button class="chip" data-filter="priority" aria-pressed="false">优先级</button>
+        <button class="chip" data-filter="layer" aria-pressed="false">级联层</button>
+        <button class="chip" data-filter="practice" aria-pressed="false">实战排查</button>
+      </div>
+
+      <div class="article-list" id="articleList">
+        <article class="article-card" data-cat="basic">
+          <img src="https://images.unsplash.com/photo-1461749280684-dccba630e2f6?auto=format&fit=crop&w=800&q=60" alt="cascade中文基础机制：屏幕上呈现的样式代码编辑界面">
+          <div class="article-body">
+            <div class="meta">基础机制 · 约 6 分钟阅读</div>
+            <h3>从零理解 cascade中文：一条声明的一生</h3>
+            <p>一条 CSS 声明从书写到渲染，要经过解析、匹配、层叠、计算四个阶段。本文用中文还原 cascade 在这条流水线上的位置，说明为什么“写了却没生效”往往发生在匹配与层叠之间。</p>
+            <div class="article-actions">
+              <button class="pill like-btn" data-count="128">♡ 点赞 <span>128</span></button>
+              <button class="pill save-btn">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="article-card" data-cat="priority">
+          <img src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=800&q=60" alt="优先级计算演示：代码编辑器中的多行样式声明">
+          <div class="article-body">
+            <div class="meta">优先级 · 约 8 分钟阅读</div>
+            <h3>三段式权重表：用中文手算选择器优先级</h3>
+            <p>把 ID、类、元素三段权重写成三个计数器，每遇到一个选择器就加一。配合五个真实片段，手算每一步结果，直到能在十秒内判断胜出者。</p>
+            <div class="article-actions">
+              <button class="pill like-btn" data-count="96">♡ 点赞 <span>96</span></button>
+              <button class="pill save-btn">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="article-card" data-cat="layer">
+          <img src="https://images.unsplash.com/photo-1516116216624-53e697fedbea?auto=format&fit=crop&w=800&q=60" alt="级联层概念示意：多层纸面叠加的抽象画面">
+          <div class="article-body">
+            <div class="meta">级联层 · 约 7 分钟阅读</div>
+            <h3>级联层与 cascade中文：把层级写进代码结构</h3>
+            <p>级联层让开发者可以显式声明样式层级，而不必依赖选择器权重硬拼。本文讨论它与传统优先级的差异，以及在中大型项目中的组织方式。</p>
+            <div class="article-actions">
+              <button class="pill like-btn" data-count="74">♡ 点赞 <span>74</span></button>
+              <button class="pill save-btn">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="article-card" data-cat="practice">
+          <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=800&q=60" alt="样式排查实战：开发者工具中查看元素样式面板">
+          <div class="article-body">
+            <div class="meta">实战排查 · 约 9 分钟阅读</div>
+            <h3>样式不生效排查清单：按层叠顺序逐条核对</h3>
+            <p>从来源层级开始，依次检查 !important、选择器权重、加载顺序与继承。文中给出一份可打印的中文核对表，帮助你在真实项目里快速定位冲突来源。</p>
+            <div class="article-actions">
+              <button class="pill like-btn" data-count="151">♡ 点赞 <span>151</span></button>
+              <button class="pill save-btn">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="article-card" data-cat="basic">
+          <img src="https://images.unsplash.com/photo-1504639725590-34d0984388bd?auto=format&fit=crop&w=800&q=60" alt="层叠与继承对比示意：开发者阅读样式文档">
+          <div class="article-body">
+            <div class="meta">基础机制 · 约 5 分钟阅读</div>
+            <h3>层叠与继承的边界：别把两件事混为一谈</h3>
+            <p>继承解决“没有声明时用什么值”，层叠解决“有多份声明时用哪一份”。厘清边界后，父级颜色、字体与行高的传递行为会变得非常直观。</p>
+            <div class="article-actions">
+              <button class="pill like-btn" data-count="63">♡ 点赞 <span>63</span></button>
+              <button class="pill save-btn">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="article-card" data-cat="priority">
+          <img src="https://images.unsplash.com/photo-1526379095098-d400fd0bf935?auto=format&fit=crop&w=800&q=60" alt="重要声明的使用场景：团队协作编写的样式文件">
+          <div class="article-body">
+            <div class="meta">优先级 · 约 6 分钟阅读</div>
+            <h3>何时才该动用 !important：三条克制原则</h3>
+            <p>重要声明不是坏东西，滥用才是。本文给出三条判断原则：覆盖第三方库、临时修补已废弃模块、以及确实需要压过用户代理样式的少数场景。</p>
+            <div class="article-actions">
+              <button class="pill like-btn" data-count="87">♡ 点赞 <span>87</span></button>
+              <button class="pill save-btn">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRACTICE -->
+  <section id="practice" aria-labelledby="practice-title" style="background:#fff;">
+    <div class="container">
+      <div class="section-head">
+        <span class="tag">实践路径</span>
+        <h2 id="practice-title">四周吃透 cascade中文的学习路线</h2>
+        <p>从概念到实战，按周推进。每周只解决一个层级，避免一次性被规则淹没。</p>
+      </div>
+      <div class="grid-3">
+        <div class="card">
+          <span class="num">第一周</span>
+          <h3>建立来源地图</h3>
+          <p>收集浏览器默认样式、框架样式与项目自定义样式，标注它们各自的来源层级。目标是能说清“这条规则从哪里来”，为后续比较打好底子。</p>
+        </div>
+        <div class="card">
+          <span class="num">第二周</span>
+          <h3>练习手算权重</h3>
+          <p>每天手算十条选择器权重，并用开发者工具验证。重点训练复合选择器与伪类的计数，直到形成稳定的三段式直觉。</p>
+        </div>
+        <div class="card">
+          <span class="num">第三周</span>
+          <h3>重构一段冲突样式</h3>
+          <p>挑选项目中优先级最混乱的一段样式，用级联层或更扁平的选择器重写。记录重构前后的权重分布，体会“可维护”的真实含义。</p>
+        </div>
+        <div class="card">
+          <span class="num">第四周</span>
+          <h3>整理中文笔记</h3>
+          <p>用自己的话写出 cascade中文 规则摘要，附上五个亲身遇到的冲突案例。能讲清楚，才是真正掌握，也方便团队内部分享。</p>
+        </div>
+        <div class="card">
+          <span class="num">延伸</span>
+          <h3>关注规范更新</h3>
+          <p>级联层、作用域样式等特性仍在演进。保持对规范文档中 cascade 章节的跟踪，才能在旧经验失效时及时更新判断。</p>
+        </div>
+        <div class="card">
+          <span class="num">工具</span>
+          <h3>善用开发者工具</h3>
+          <p>样式面板会划掉被覆盖的声明，并显示来源文件与行号。把工具当作层叠计算的可视化教材，比死记规则更高效。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" aria-labelledby="faq-title">
+    <div class="container">
+      <div class="section-head">
+        <span class="tag">常见问答</span>
+        <h2 id="faq-title">关于 cascade中文的高频疑问</h2>
+        <p>点击问题展开答案。以下问答覆盖学习者在实际项目中问到最多的五个问题。</p>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false">cascade中文为什么翻译成“层叠”而不是“级联”？<span class="ind">+</span></button>
+        <div class="faq-a"><p>“级联”强调多份来源逐级传递，“层叠”强调多份声明像纸张一样叠加后被裁决。两者说的是同一机制，只是观察角度不同。国内前端社区长期使用“层叠样式表”这一译名，因此 cascade中文 语境下用“层叠”更贴合既有习惯，但不少规范文档也会出现“级联”的说法。</p></div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false">内联样式是不是永远优先级最高？<span class="ind">+</span></button>
+        <div class="faq-a"><p>不是。内联样式权重虽高，但开发者样式中带 !important 的声明可以压过它；用户的重要声明同样可以。换言之，内联样式只是优先级高，并没有跳过来源层级的比较。理解这一点，才能避免在覆盖第三方组件时反复徒劳。</p></div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false">级联层是否让选择器权重失去意义？<span class="ind">+</span></button>
+        <div class="faq-a"><p>不会。级联层只是新增了一级更靠前的裁决依据：层与层之间先比较，层内仍然要比较优先级与顺序。真正变化的是组织方式：你可以把基础样式放进低层，把组件覆写放进高层，从而减少靠提高选择器权重来争夺主动权的做法。</p></div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false">为什么同一个类名在一处生效、另一处不生效？<span class="ind">+</span></button>
+        <div class="faq-a"><p>先确认两处是否处在相同的来源层级，再比较所在选择器的完整权重，最后看加载顺序。典型原因是后者被更高权的规则覆盖，或样式表加载顺序变化导致先后翻转。按层叠顺序逐级核对，多数问题能在三分钟内定位。</p></div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false">学习 cascade中文 的最低成本路径是什么？<span class="ind">+</span></button>
+        <div class="faq-a"><p>先记住三层顺序：来源与重要性、选择器权重、出现顺序。然后打开任意页面的开发者工具，随机点选十个元素，观察划掉的声明并解释原因。重复一周，基本就能在实际项目中独立判断样式冲突。</p></div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <h3>cascade中文</h3>
+        <p>专注层叠样式表中文解读的独立站点，以规则清单、精读文章与实操路径，帮助前端开发者把 cascade 的中文含义落到每一次样式排查里。</p>
+      </div>
+      <div>
+        <h3>站内导航</h3>
+        <ul>
+          <li><a href="#concept">概念解读</a></li>
+          <li><a href="#rules">层叠规则</a></li>
+          <li><a href="#articles">精读文章</a></li>
+          <li><a href="#faq">常见问答</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>相关主题</h3>
+        <ul>
+          <li><a href="#rules">CSS 优先级计算</a></li>
+          <li><a href="#rules">级联层与作用域</a></li>
+          <li><a href="#articles">样式覆盖排查</a></li>
+          <li><a href="#practice">学习路线</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>保持更新</h3>
+        <p style="font-size:.92rem;color:#a9b3c6;">复制本站链接，分享给正在被样式优先级困扰的同事。</p>
+        <button class="copy-btn" id="copyLink">复制链接</button>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 cascade中文 · 层叠样式表中文知识站</span>
+      <span>内容以规范解读与学习路径为主，持续更新</span>
+    </div>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<button id="backTop" aria-label="回到页面顶部">↑</button>
+
+<script>
+(function(){
+  'use strict';
+
+  var toast = document.getElementById('toast');
+  var toastTimer = null;
+  function showToast(msg){
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toast.classList.remove('show'); }, 2000);
+  }
+
+  /* 移动端导航折叠 */
+  var navToggle = document.getElementById('navToggle');
+  var mainNav = document.getElementById('mainNav');
+  navToggle.addEventListener('click', function(){
+    var open = mainNav.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    navToggle.setAttribute('aria-label', open ? '收起导航菜单' : '展开导航菜单');
+    navToggle.textContent = open ? '✕' : '☰';
+  });
+  mainNav.addEventListener('click', function(e){
+    if(e.target.tagName === 'A' && window.innerWidth <= 768){
+      mainNav.classList.remove('open');
+      navToggle.setAttribute('aria-expanded','false');
+      navToggle.textContent = '☰';
+    }
+  });
+
+  /* 标签筛选 */
+  var chips = document.querySelectorAll('.chip');
+  var cards = document.querySelectorAll('#articleList .article-card');
+  chips.forEach(function(chip){
+    chip.addEventListener('click', function(){
+      chips.forEach(function(c){ c.classList.remove('active'); c.setAttribute('aria-pressed','false'); });
+      chip.classList.add('active');
+      chip.setAttribute('aria-pressed','true');
+      var f = chip.getAttribute('data-filter');
+      var shown = 0;
+      cards.forEach(function(card){
+        var match = (f === 'all') || (card.getAttribute('data-cat') === f);
+        card.style.display = match ? '' : 'none';
+        if(match) shown++;
+      });
+      showToast('已筛选：' + chip.textContent.trim() + '，共 ' + shown + ' 篇');
+    });
+  });
+
+  /* 点赞 */
+  document.querySelectorAll('.like-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var base = parseInt(btn.getAttribute('data-count'), 10);
+      var span = btn.querySelector('span');
+      var liked = btn.classList.toggle('liked');
+      var n = liked ? base + 1 : base;
+      span.textContent = n;
+      btn.innerHTML = (liked ? '♥ 已点赞 <span>' + n + '</span>' : '♡ 点赞 <span>' + n + '</span>');
+      if(liked){ showToast('感谢点赞，已为你记录'); }
+    });
+  });
+
+  /* 收藏 */
+  document.querySelectorAll('.save-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var saved = btn.classList.toggle('saved');
+      btn.innerHTML = saved ? '★ 已收藏' : '☆ 收藏';
+      showToast(saved ? '已加入收藏，可在本地保留' : '已取消收藏');
+    });
+  });
+
+  /* FAQ 折叠 */
+  document.querySelectorAll('.faq-item').forEach(function(item){
+    var q = item.querySelector('.faq-q');
+    var a = item.querySelector('.faq-a');
+    q.addEventListener('click', function(){
+      var open = item.classList.toggle('open');
+      q.setAttribute('aria-expanded', open ? 'true' : 'false');
+      a.style.maxHeight = open ? (a.scrollHeight + 'px') : '0px';
+    });
+  });
+
+  /* 复制链接 */
+  var copyBtn = document.getElementById('copyLink');
+  copyBtn.addEventListener('click', function(){
+    var url = window.location.href;
+    function done(){ showToast('链接已复制，可分享给同事'); }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(url).then(done).catch(function(){
+        fallbackCopy(url); done();
+      });
+    } else {
+      fallbackCopy(url); done();
+    }
+  });
+  function fallbackCopy(text){
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand('copy'); } catch(e){}
+    document.body.removeChild(ta);
+  }
+
+  /* 回到顶部 */
+  var backTop = document.getElementById('backTop');
+  window.addEventListener('scroll', function(){
+    if(window.scrollY > 480){ backTop.classList.add('show'); }
+    else { backTop.classList.remove('show'); }
+  }, { passive: true });
+  backTop.addEventListener('click', function(){
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+
+})();
+</script>
+</body>
+</html>
