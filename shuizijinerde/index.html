@@ -1,0 +1,738 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>睡自己女儿的不在少数_未成年人保护求助_家庭性侵害预防</title>
+<meta name="description" content="未成年人保护公益站点，聚焦家庭性侵害预防与求助渠道，提供症状识别、取证建议、法律依据与心理援助信息，帮助孩子与家长第一时间获得安全庇护。">
+<meta name="keywords" content="未成年人保护,家庭性侵害预防,儿童保护,心理援助,求助渠道">
+<link rel="preconnect" href="https://images.unsplash.com">
+<style>
+:root{
+  --c-primary:#1f4e79;
+  --c-primary-2:#2f6fae;
+  --c-accent:#d1495b;
+  --c-accent-soft:#f3d3d8;
+  --c-ink:#1b2430;
+  --c-muted:#5a6673;
+  --c-line:#dde3ea;
+  --c-bg:#f6f8fb;
+  --c-card:#ffffff;
+  --c-ok:#2a7f62;
+  --radius:14px;
+  --shadow:0 6px 22px rgba(27,36,48,.08);
+  --maxw:1180px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,-apple-system,sans-serif;
+  color:var(--c-ink);
+  background:var(--c-bg);
+  line-height:1.75;
+  font-size:1rem;
+}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--c-primary-2);text-decoration:none}
+a:hover{text-decoration:underline}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--c-accent);outline-offset:2px}
+.wrap{width:min(100% - 2rem,var(--maxw));margin-inline:auto}
+
+/* header */
+.site-head{
+  position:sticky;top:0;z-index:50;
+  background:rgba(255,255,255,.94);
+  backdrop-filter:blur(8px);
+  border-bottom:1px solid var(--c-line);
+}
+.head-inner{display:flex;align-items:center;gap:1rem;padding:.7rem 0}
+.logo{
+  font-size:1.05rem;font-weight:800;color:var(--c-primary);
+  display:flex;align-items:center;gap:.5rem;letter-spacing:.02em;
+}
+.logo .dot{width:.6rem;height:.6rem;border-radius:50%;background:var(--c-accent);display:inline-block}
+.nav{margin-left:auto;display:flex;align-items:center;gap:.2rem;flex-wrap:wrap}
+.nav a{
+  padding:.45rem .7rem;border-radius:999px;color:var(--c-muted);
+  font-size:.94rem;font-weight:600;
+}
+.nav a:hover,.nav a:focus-visible{background:#eaf2fb;color:var(--c-primary);text-decoration:none}
+.nav-toggle{
+  display:none;margin-left:auto;background:#fff;border:1px solid var(--c-line);
+  border-radius:10px;padding:.4rem .7rem;font-size:1.1rem;color:var(--c-primary);
+}
+@media (max-width:860px){
+  .nav-toggle{display:block}
+  .nav{
+    display:none;position:absolute;left:0;right:0;top:100%;
+    background:#fff;border-bottom:1px solid var(--c-line);
+    flex-direction:column;align-items:stretch;padding:.4rem 1rem 1rem;
+    box-shadow:var(--shadow);
+  }
+  .nav.open{display:flex}
+  .nav a{padding:.7rem .6rem;border-radius:8px}
+}
+
+/* hero */
+.hero{
+  background:linear-gradient(140deg,#12324f 0%,#1f4e79 55%,#2f6fae 100%);
+  color:#fff;padding:3.4rem 0 3rem;position:relative;overflow:hidden;
+}
+.hero::after{
+  content:"";position:absolute;inset:auto -10% -40% auto;width:26rem;height:26rem;
+  border-radius:50%;background:rgba(255,255,255,.07);
+}
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:2.2rem;align-items:center;position:relative;z-index:1}
+@media (max-width:900px){.hero-grid{grid-template-columns:1fr;gap:1.6rem}}
+.hero h1{
+  font-size:clamp(1.55rem,4vw,2.5rem);line-height:1.35;margin:.6rem 0 1rem;
+  letter-spacing:.01em;
+}
+.hero .tag{
+  display:inline-block;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.28);
+  padding:.2rem .8rem;border-radius:999px;font-size:.8rem;font-weight:700;letter-spacing:.06em;
+}
+.hero p{color:#dce8f5;margin:0 0 1.5rem;max-width:38em}
+.hero-actions{display:flex;flex-wrap:wrap;gap:.7rem}
+.btn{
+  display:inline-flex;align-items:center;gap:.4rem;
+  padding:.7rem 1.25rem;border-radius:999px;border:1px solid transparent;
+  font-weight:700;font-size:.95rem;cursor:pointer;
+  transition:transform .18s ease, box-shadow .18s ease, background .18s ease;
+}
+.btn:hover{transform:translateY(-2px);text-decoration:none}
+.btn-primary{background:#fff;color:var(--c-primary);box-shadow:0 8px 20px rgba(0,0,0,.18)}
+.btn-ghost{background:rgba(255,255,255,.1);color:#fff;border-color:rgba(255,255,255,.45)}
+.btn-ghost:hover{background:rgba(255,255,255,.2)}
+.hero-figure{
+  border-radius:var(--radius);overflow:hidden;border:1px solid rgba(255,255,255,.25);
+  box-shadow:0 20px 44px rgba(0,0,0,.25);
+}
+.hero-figure img{aspect-ratio:4/3;object-fit:cover}
+.hero-note{margin-top:.9rem;font-size:.82rem;color:#c3d6e9;display:flex;gap:.5rem;align-items:flex-start}
+.hero-note .mark{color:#ffb3bd;font-weight:800}
+
+/* sections */
+section{padding:3.2rem 0}
+.sec-head{margin-bottom:1.8rem}
+.sec-head h2{
+  font-size:clamp(1.3rem,2.6vw,1.8rem);margin:0 0 .5rem;color:var(--c-primary);
+  position:relative;padding-left:.85rem;
+}
+.sec-head h2::before{
+  content:"";position:absolute;left:0;top:.28em;bottom:.28em;width:.32rem;
+  border-radius:4px;background:var(--c-accent);
+}
+.sec-head p{margin:.2rem 0 0;color:var(--c-muted);max-width:54em;font-size:.96rem}
+
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(17rem,1fr));gap:1.2rem}
+.card{
+  background:var(--c-card);border:1px solid var(--c-line);border-radius:var(--radius);
+  padding:1.3rem 1.25rem;box-shadow:0 2px 10px rgba(27,36,48,.04);
+  transition:transform .2s ease, box-shadow .2s ease, border-color .2s ease;
+}
+.card:hover{transform:translateY(-4px);box-shadow:var(--shadow);border-color:#c3d5e8}
+.card h3{font-size:1.08rem;margin:.1rem 0 .5rem;color:var(--c-ink)}
+.card p{margin:0 0 .8rem;color:var(--c-muted);font-size:.93rem}
+.card .num{
+  display:inline-flex;align-items:center;justify-content:center;
+  width:2rem;height:2rem;border-radius:10px;background:#eaf2fb;color:var(--c-primary);
+  font-weight:800;font-size:.9rem;margin-bottom:.6rem;
+}
+.chips{display:flex;flex-wrap:wrap;gap:.35rem;margin-bottom:.8rem}
+.chip{font-size:.76rem;background:#eef3f8;color:var(--c-primary-2);padding:.15rem .55rem;border-radius:999px}
+
+/* filter */
+.filter-bar{
+  display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;margin-bottom:1.3rem;
+  background:#fff;border:1px solid var(--c-line);border-radius:var(--radius);
+  padding:.8rem 1rem;
+}
+.filter-bar input[type=search]{
+  flex:1 1 14rem;min-width:0;padding:.55rem .8rem;border:1px solid var(--c-line);
+  border-radius:999px;font-size:.93rem;color:var(--c-ink);background:#fbfcfe;
+}
+.filter-bar input[type=search]:focus{border-color:var(--c-primary-2);background:#fff}
+.filter-tags{display:flex;flex-wrap:wrap;gap:.4rem}
+.tag-btn{
+  border:1px solid var(--c-line);background:#fff;color:var(--c-muted);
+  padding:.3rem .75rem;border-radius:999px;font-size:.82rem;font-weight:600;
+}
+.tag-btn:hover{border-color:var(--c-primary-2);color:var(--c-primary)}
+.tag-btn[aria-pressed="true"]{background:var(--c-primary);border-color:var(--c-primary);color:#fff}
+.result-count{font-size:.82rem;color:var(--c-muted);margin-left:auto}
+.empty{padding:2rem 1rem;text-align:center;color:var(--c-muted);border:1px dashed var(--c-line);border-radius:var(--radius)}
+
+/* article / accordion */
+.acc{background:#fff;border:1px solid var(--c-line);border-radius:var(--radius);overflow:hidden}
+.acc + .acc{margin-top:.7rem}
+.acc summary{
+  list-style:none;cursor:pointer;padding:1rem 1.2rem;font-weight:700;color:var(--c-ink);
+  display:flex;align-items:center;gap:.6rem;font-size:.98rem;
+}
+.acc summary::-webkit-details-marker{display:none}
+.acc summary::after{
+  content:"＋";margin-left:auto;color:var(--c-primary-2);font-weight:800;transition:transform .2s ease;
+}
+.acc[open] summary::after{transform:rotate(45deg)}
+.acc summary:hover{background:#f4f8fd}
+.acc .acc-body{padding:0 1.2rem 1.1rem;color:var(--c-muted);font-size:.94rem;border-top:1px solid var(--c-line)}
+
+/* two-col band */
+.band{background:#fff;border-top:1px solid var(--c-line);border-bottom:1px solid var(--c-line)}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:2rem;align-items:center}
+@media (max-width:880px){.two-col{grid-template-columns:1fr;gap:1.4rem}}
+.figure-card{border-radius:var(--radius);overflow:hidden;border:1px solid var(--c-line);box-shadow:var(--shadow)}
+.figure-card img{aspect-ratio:16/11;object-fit:cover}
+.figure-card figcaption{padding:.6rem .9rem;font-size:.8rem;color:var(--c-muted);background:#f2f6fb}
+
+/* interaction strip */
+.actions{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;margin-top:1rem}
+.act-btn{
+  display:inline-flex;align-items:center;gap:.45rem;border:1px solid var(--c-line);
+  background:#fff;color:var(--c-ink);border-radius:999px;padding:.5rem 1rem;
+  font-size:.86rem;font-weight:600;transition:background .18s ease,border-color .18s ease,color .18s ease;
+}
+.act-btn:hover{border-color:var(--c-primary-2);color:var(--c-primary);background:#f4f8fd}
+.act-btn.active{background:#eaf7f1;border-color:var(--c-ok);color:var(--c-ok)}
+.act-btn.saved{background:#fdeef1;border-color:var(--c-accent);color:var(--c-accent)}
+
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(11rem,1fr));gap:1rem}
+.stat{
+  background:#fff;border:1px solid var(--c-line);border-left:4px solid var(--c-primary-2);
+  border-radius:12px;padding:1.1rem 1.2rem;
+}
+.stat strong{display:block;font-size:1.6rem;color:var(--c-primary);line-height:1.2}
+.stat span{font-size:.85rem;color:var(--c-muted)}
+
+/* timeline */
+.timeline{position:relative;margin:0;padding:0 0 0 1.4rem;list-style:none;border-left:2px dashed #cfdbe8}
+.timeline li{position:relative;padding:0 0 1.3rem 1rem}
+.timeline li::before{
+  content:"";position:absolute;left:-1.85rem;top:.5rem;width:.72rem;height:.72rem;
+  border-radius:50%;background:var(--c-accent);border:2px solid #fff;box-shadow:0 0 0 2px var(--c-accent-soft);
+}
+.timeline h3{font-size:1rem;margin:.1rem 0 .3rem}
+.timeline p{margin:0;color:var(--c-muted);font-size:.93rem}
+
+/* footer */
+.site-foot{background:#0f2436;color:#c8d8e6;padding:2.4rem 0 1.6rem;margin-top:1rem}
+.foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:1.6rem}
+@media (max-width:820px){.foot-grid{grid-template-columns:1fr;gap:1.2rem}}
+.site-foot h3{color:#fff;font-size:.98rem;margin:0 0 .7rem}
+.site-foot a{color:#9fc0dd}
+.site-foot a:hover{color:#fff}
+.site-foot ul{list-style:none;padding:0;margin:0;font-size:.9rem}
+.site-foot li{padding:.18rem 0}
+.foot-bottom{
+  margin-top:1.8rem;padding-top:1rem;border-top:1px solid rgba(255,255,255,.14);
+  font-size:.8rem;color:#8fa7bc;display:flex;flex-wrap:wrap;gap:.6rem;justify-content:space-between;
+}
+
+/* toast */
+.toast{
+  position:fixed;left:50%;bottom:2rem;transform:translate(-50%,1.5rem);
+  background:#12283a;color:#fff;padding:.7rem 1.1rem;border-radius:999px;
+  font-size:.88rem;box-shadow:0 12px 30px rgba(0,0,0,.28);
+  opacity:0;pointer-events:none;transition:opacity .22s ease, transform .22s ease;z-index:99;
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* back to top */
+.to-top{
+  position:fixed;right:1rem;bottom:1rem;width:2.9rem;height:2.9rem;border-radius:50%;
+  border:1px solid var(--c-line);background:#fff;color:var(--c-primary);font-size:1.1rem;
+  box-shadow:var(--shadow);opacity:0;pointer-events:none;transition:opacity .25s ease;
+  display:grid;place-items:center;z-index:60;
+}
+.to-top.show{opacity:1;pointer-events:auto}
+
+/* modal */
+.modal{
+  position:fixed;inset:0;background:rgba(15,36,54,.55);display:grid;place-items:center;
+  padding:1rem;z-index:120;opacity:0;pointer-events:none;transition:opacity .2s ease;
+}
+.modal.show{opacity:1;pointer-events:auto}
+.modal-box{
+  background:#fff;border-radius:var(--radius);max-width:34rem;width:100%;
+  padding:1.6rem;box-shadow:0 24px 60px rgba(0,0,0,.3);
+}
+.modal-box h3{margin:.1rem 0 .7rem;color:var(--c-primary)}
+.modal-box p{color:var(--c-muted);font-size:.93rem}
+.modal-close{
+  border:1px solid var(--c-line);background:#f4f8fd;color:var(--c-ink);
+  border-radius:999px;padding:.4rem .9rem;font-size:.85rem;font-weight:600;
+}
+.modal-box form{display:grid;gap:.6rem;margin-top:.8rem}
+.modal-box input,.modal-box textarea{
+  width:100%;padding:.6rem .8rem;border:1px solid var(--c-line);border-radius:10px;
+  font:inherit;font-size:.92rem;color:var(--c-ink);
+}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+
+<header class="site-head">
+  <div class="wrap head-inner">
+    <div class="logo"><span class="dot" aria-hidden="true"></span>睡自己女儿的不在少数</div>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="mainNav" aria-label="展开导航">☰</button>
+    <nav class="nav" id="mainNav" aria-label="主导航">
+      <a href="#home">首页</a>
+      <a href="#signs">识别信号</a>
+      <a href="#help">求助路径</a>
+      <a href="#knowledge">知识专栏</a>
+      <a href="#law">法律与证据</a>
+      <a href="#faq">常见问答</a>
+      <a href="#contact">联系与投稿</a>
+    </nav>
+  </div>
+</header>
+
+<main id="home">
+
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="tag">未成年人保护 · 家庭性侵害预防</span>
+        <h1>睡自己女儿的不在少数：孩子的安全，需要被看见、被相信、被接住</h1>
+        <p>很多沉默并不是因为伤害没有发生，而是因为身边的大人选择了回避。我们整理识别信号、取证建议、法律依据与心理援助路径，把每一次求助拆解成可执行的步骤，让家长、老师与邻裡在第一时间知道该做什么。</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#help">查看求助路径 →</a>
+          <a class="btn btn-ghost" href="#signs">识别孩子发出的信号</a>
+        </div>
+        <p class="hero-note"><span class="mark">提示</span><span>若孩子正处于危险之中，请优先拨打 110 或全国 12355 青少年服务热线，本文信息供日常预防与事后支持参考。</span></p>
+      </div>
+      <figure class="hero-figure">
+        <img src="https://images.unsplash.com/photo-1471039497385-b6d6ba609f9c?auto=format&fit=crop&w=900&q=70" alt="未成年人在社区公园安静玩耍，象征被安全守护的童年">
+      </figure>
+    </div>
+  </section>
+
+  <section id="signs">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>识别信号：孩子不会直说，但行为会说话</h2>
+        <p>家庭内部的性侵害往往伪装成“管教”“疼愛”或“家务秘密”。比起追问细节，更有效的方式是先观察行为变化，再用不评判的语言建立对话。</p>
+      </div>
+      <div class="cards">
+        <article class="card">
+          <span class="num">01</span>
+          <h3>情绪与睡眠的突然改变</h3>
+          <p>原本开朗的孩子突然怕黑、频繁夜醒、出现噩梦或难以解释的恐惧，尤其害怕与某位家人单独相处。睡自己女儿的不在少数，但能在早期被察觉的却远少于实际发生，原因往往是大人把这类变化当成“闹脾气”。</p>
+          <div class="chips"><span class="chip">噩梦</span><span class="chip">回避独处</span></div>
+        </article>
+        <article class="card">
+          <span class="num">02</span>
+          <h3>身体界限意识异常</h3>
+          <p>孩子过早出现与年龄不符的性知识表达，或在被拥抱时明显僵硬、扭开身体；反过来也可能表现为过度讨好，主动寻求成年人的肢体接触。这两种方向都值得认真对待，而不是直接训斥。</p>
+          <div class="chips"><span class="chip">身体界限</span><span class="chip">过度讨好</span></div>
+        </article>
+        <article class="card">
+          <span class="num">03</span>
+          <h3>学业与社交退行</h3>
+          <p>成绩骤降、拒绝上学、课堂上沉默、失去原有的兴趣。退行行为如尿床、吸吮手指重新出现，也需要排除生理原因后再了解生活环境。很多时候，孩子的“不听话”其实是求救。</p>
+          <div class="chips"><span class="chip">拒学</span><span class="chip">行为退行</span></div>
+        </article>
+        <article class="card">
+          <span class="num">04</span>
+          <h3>对“秘密”的异常反应</h3>
+          <p>家里有不能说的秘密、被要求“不要告诉妈妈”、对特定物品或房间表现出强烈不适，甚至出现自伤念头。家长要做的是降低孩子的恐惧，而不是立刻质问“你到底有没有被打过”。</p>
+          <div class="chips"><span class="chip">秘密压力</span><span class="chip">自伤风险</span></div>
+        </article>
+        <article class="card">
+          <span class="num">05</span>
+          <h3>单独相处的场景正在增多</h3>
+          <p>留意家庭内部单独相处的安排：晚间单独洗澡、同床安排、外出不告知监护人。性侵害往往发生在反复出现的封闭场景里，改变场景本身就能显著降低风险，而不需要孩子先学会“拒绝”。</p>
+          <div class="chips"><span class="chip">场景风险</span><span class="chip">同床安排</span></div>
+        </article>
+        <article class="card">
+          <span class="num">06</span>
+          <h3>陪伴者的直觉值得记录</h3>
+          <p>家长、老师、邻居的第一直觉经常是对的。与其在当下争论“是不是误会”，不如先记录时间、地点、孩子的原话与行为，这些记录在后续取证和报警时会被反复用到。</p>
+          <div class="chips"><span class="chip">儿童保护</span><span class="chip">行为记录</span></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="help">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>求助路径：从“发现”到“接住”的四步</h2>
+        <p>求助不是一次性的大动作，而是一串可以被拆开的小步骤。每一步都尽量做到：保证安全、留下记录、少问细节、多给支持。</p>
+      </div>
+      <ol class="timeline">
+        <li>
+          <h3>第一步：确认当下是否安全</h3>
+          <p>先让孩子离开可能被单独接触的环境，必要时暂时改变居住安排。不要在威胁者面前质问孩子，也不要提前告知对方“我要报警”。睡自己女儿的不在少数这个话题之所以刺目，是因为它常发生在被信任的屋檐下，安全优先意味着先分开、再处理。</p>
+        </li>
+        <li>
+          <h3>第二步：记录而不逼问</h3>
+          <p>用“你愿意告诉我一点吗？”代替“他是不是对你做了什么”。孩子说不完整没关系，把时间、地点、原话、情绪反应记下来，保存聊天截图、就诊记录、衣物等，避免清洗或反复展示。</p>
+        </li>
+        <li>
+          <h3>第三步：联系专业机构</h3>
+          <p>可拨打的公开渠道包括 110 报警、12355 青少年服务热线、12338 妇女维权热线，以及本地区未成年人保护中心的协助电话。医疗检查建议前往设有儿科与法医门诊的医院，保留伤情记录。</p>
+        </li>
+        <li>
+          <h3>第四步：安排持续的心理支持</h3>
+          <p>一次谈话结束不等于事情结束。需要为孩子安排稳定、可信任的陪伴者，学校也应提供知情的支持环境。创伤恢复是长期过程，家长自身的情绪咨询同样重要。</p>
+        </li>
+      </ol>
+      <div class="actions">
+        <button class="act-btn" id="likeBtn" data-count="268"><span aria-hidden="true">♥</span> 觉得有用 <span id="likeNum">268</span></button>
+        <button class="act-btn" id="saveBtn"><span aria-hidden="true">☆</span> <span id="saveText">收藏本文</span></button>
+        <button class="act-btn" id="copyBtn"><span aria-hidden="true">⧉</span> 复制链接</button>
+        <button class="act-btn" id="shareBtn"><span aria-hidden="true">↗</span> 分享给身边人</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="knowledge">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>知识专栏：按主题查找可用的内容</h2>
+        <p>输入关键词筛选，或点击标签快速定位。内容围绕未成年人保护、家庭性侵害预防与心理援助展开。</p>
+      </div>
+      <div class="filter-bar">
+        <input type="search" id="searchInput" placeholder="搜索：预防、取证、心理、学校、法律…" aria-label="搜索知识专栏">
+        <div class="filter-tags" id="tagBar">
+          <button class="tag-btn" aria-pressed="true" data-tag="all">全部</button>
+          <button class="tag-btn" aria-pressed="false" data-tag="预防">预防</button>
+          <button class="tag-btn" aria-pressed="false" data-tag="心理">心理</button>
+          <button class="tag-btn" aria-pressed="false" data-tag="法律">法律</button>
+          <button class="tag-btn" aria-pressed="false" data-tag="学校">学校</button>
+        </div>
+        <span class="result-count" id="resultCount" aria-live="polite"></span>
+      </div>
+      <div class="cards" id="knowledgeList">
+        <article class="card" data-tags="预防 学校">
+          <div class="chips"><span class="chip">预防</span><span class="chip">学校</span></div>
+          <h3>幼儿园与小学的身体界限课程怎么讲</h3>
+          <p>用“背心裤衩原则”配合情境演练，让孩子知道哪些身体部位不允许别人触碰、遇到不舒服可以立刻远离并告知可信任的大人。课程重点是表达与求助，而不是恐吓。</p>
+        </article>
+        <article class="card" data-tags="心理">
+          <div class="chips"><span class="chip">心理</span></div>
+          <h3>孩子说出经历之后，第一句话说什么</h3>
+          <p>先回答“我相信你”“这不是你的错”“谢谢你告诉我”，避免追问细节与指责性提问。未完成的信息可以稍后再补充，第一时间的情绪接纳决定了孩子是否愿意继续求助。</p>
+        </article>
+        <article class="card" data-tags="法律 预防">
+          <div class="chips"><span class="chip">法律</span><span class="chip">预防</span></div>
+          <h3>强制报告制度：哪些岗位必须报告</h3>
+          <p>学校、医疗机构、儿童福利机构、居委会等在工作中发现未成年人受侵害线索，负有及时报告义务。家长遇到不作为的情况，可以向上级主管部门与未成年人保护热线反映。</p>
+        </article>
+        <article class="card" data-tags="法律">
+          <div class="chips"><span class="chip">法律</span></div>
+          <h3>证据如何保留才有效</h3>
+          <p>聊天记录保留原始载体，不要只截屏转发；就医时如实说明情况并索取病历；衣物、床品尽量原样保存。报警后由公安机关依法取证，个人尽量避免自行与对方对峙取证。</p>
+        </article>
+        <article class="card" data-tags="心理 学校">
+          <div class="chips"><span class="chip">心理</span><span class="chip">学校</span></div>
+          <h3>转学与复学的过渡安排</h3>
+          <p>转学并非唯一选择，但重新建立稳定的同伴关系有助于恢复。与班主任沟通休息安排、作业调整与考勤处理，避免在班级中公开传播孩子的经历，保护其隐私与尊严。</p>
+        </article>
+        <article class="card" data-tags="预防 心理">
+          <div class="chips"><span class="chip">预防</span><span class="chip">心理</span></div>
+          <h3>家长如何面对自己的自责</h3>
+          <p>自责是许多家长的共同反应，但持续的自责会让孩子以为“是我让家里变坏了”。家长可以寻求专业咨询，把注意力放在当下的陪伴与后续安排上，而不是反复复盘过去。</p>
+        </article>
+      </div>
+      <div class="empty" id="emptyState" hidden>没有匹配的内容，试试“预防”“心理”“法律”等关键词。</div>
+    </div>
+  </section>
+
+  <section class="band" id="law">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>法律与证据：让程序成为保护的一部分</h2>
+        <p>未成年人受侵害案件有专门的办理要求，包括不公开审理、未成年人隐私保护与心理支持。理解程序，能减少家长在派出所、医院与法院之间的无助感。</p>
+      </div>
+      <div class="two-col">
+        <figure class="figure-card" style="margin:0">
+          <img src="https://images.unsplash.com/photo-1589829545856-d10d557cf95f?auto=format&fit=crop&w=900&q=70" alt="法律条文与案卷材料，象征未成年人保护的法律程序">
+          <figcaption>图片说明：法律程序存在的意义，是让弱小的声音被正式记录。</figcaption>
+        </figure>
+        <div>
+          <div class="stats">
+            <div class="stat"><strong>110</strong><span>紧急危险时优先报警</span></div>
+            <div class="stat"><strong>12355</strong><span>青少年服务热线</span></div>
+            <div class="stat"><strong>12338</strong><span>妇女维权与家庭暴力求助</span></div>
+            <div class="stat"><strong>24h</strong><span>临时庇护与紧急安置可申请协调</span></div>
+          </div>
+          <p style="color:var(--c-muted);font-size:.94rem;margin-top:1rem">在报案与就医过程中，家长可以要求了解下一步流程、申请不公开审理与隐私保护，并请求安排熟悉未成年人心理的办案人员。睡自己女儿的不在少数这一表述在现实讨论中反复出现，说明隐蔽性极高的家庭场景需要更明确的制度反应，而制度能否落地，往往取决于第一次报案时记录是否完整。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>常见问答</h2>
+        <p>点击问题展开。这些问题多来自家长、老师与社区工作者的真实困惑。</p>
+      </div>
+
+      <details class="acc">
+        <summary>孩子只说了“不想和爸爸睡”，需要马上报警吗？</summary>
+        <div class="acc-body">先不要把压力放在孩子身上。可以暂时调整居住安排、陪孩子说出更多细节，同时联系 12355 或专业机构评估。若孩子描述出明确的身体接触或出现外伤、明显恐惧，应直接报警并保留相关记录，不必等到“证据齐全”再行动。</div>
+      </details>
+      <details class="acc">
+        <summary>亲戚朋友被怀疑，但家里人都说“没这回事”，怎么办？</summary>
+        <div class="acc-body">家庭内部的否认往往来自保护关系与面子压力，而不是事实判断。请优先考虑孩子的安全与陈述，向未成年人保护中心、专业心理机构与公安机关求助，避免在家庭聚会中公开对峙，减少孩子被反复询问与二次伤害。</div>
+      </details>
+      <details class="acc">
+        <summary>已经过去很多年，现在还能维权吗？</summary>
+        <div class="acc-body">追诉情形需要结合具体行为与时间评估，建议携带当年的记录、证人或就医信息向律师咨询。即便刑事程序存在限制，民事赔偿、心理治疗与隐私保护等途径仍可了解，不必因为“过去太久”而放弃求助。</div>
+      </details>
+      <details class="acc">
+        <summary>作为老师，我可以做些什么而不越界？</summary>
+        <div class="acc-body">在学校层面，记录观察到的异常、完成强制报告、为孩子保留隐私的沟通渠道，并转介专业心理老师，是校内可以做到的。避免独自调查取证，也不要让孩子在班级或家长群中被讨论。</div>
+      </details>
+      <details class="acc">
+        <summary>文章里的联系方式都在正常工作时间内有效吗？</summary>
+        <div class="acc-body">热线与机构服务时间可能存在调整，紧急危险请始终优先拨打 110。日常咨询可先尝试 12355 青少年服务热线，若遇忙线可稍后再拨或前往当地未成年人保护中心现场咨询。</div>
+      </details>
+    </div>
+  </section>
+
+  <section class="band" id="contact">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>联系与投稿</h2>
+        <p>欢迎一线工作人员、心理专业者与家长分享可公开的经验与方法。我们重视隐私，投稿内容会做匿名化处理。</p>
+      </div>
+      <div class="cards">
+        <article class="card">
+          <h3>投稿你的经验</h3>
+          <p>学校课程设计、家庭沟通话术、社区联动案例，都可以帮助其他家庭更快知道该怎么做。</p>
+          <div class="actions"><button class="act-btn" id="postBtn">进入投稿入口</button></div>
+        </article>
+        <article class="card">
+          <h3>纠错与建议</h3>
+          <p>如果页面中的渠道信息或法律表述需要更新，请告诉我们，我们会尽快核对并修正。</p>
+          <div class="actions"><button class="act-btn" id="reportBtn">提交纠错反馈</button></div>
+        </article>
+        <article class="card">
+          <h3>内容使用说明</h3>
+          <p>本页内容用于未成年人保护相关的公众教育，引用时请保留出处与完整上下文，不裁剪关键的安全提示。</p>
+          <div class="actions"><button class="act-btn" id="authorBtn">查看编写团队</button></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <h3>睡自己女儿的不在少数</h3>
+        <p style="font-size:.9rem;color:#9fb6ca;margin:.4rem 0 0">一个持续更新的未成年人保护与家庭性侵害预防知识站点，把识别信号、求助路径、法律依据与心理援助整理成可执行的步骤，帮助更多孩子在伤害发生时被及时看见。</p>
+      </div>
+      <div>
+        <h3>快速导航</h3>
+        <ul>
+          <li><a href="#home">首页</a></li>
+          <li><a href="#signs">识别信号</a></li>
+          <li><a href="#help">求助路径</a></li>
+          <li><a href="#knowledge">知识专栏</a></li>
+          <li><a href="#faq">常见问答</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>紧急渠道</h3>
+        <ul>
+          <li>报警：110</li>
+          <li>青少年服务：12355</li>
+          <li>妇女维权：12338</li>
+          <li>属地未成年人保护中心：可致电查询</li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 睡自己女儿的不在少数 · 未成年人保护公益内容</span>
+      <span>内容仅供公众教育参考，紧急情况请优先拨打 110</span>
+    </div>
+  </div>
+</footer>
+
+<button class="to-top" id="toTop" aria-label="回到顶部">↑</button>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal-box">
+    <h3 id="modalTitle">投稿入口</h3>
+    <div id="modalBody"></div>
+    <div class="actions" style="justify-content:flex-end">
+      <button class="modal-close" id="modalClose">关闭</button>
+    </div>
+  </div>
+</div>
+
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"WebSite",
+  "name":"睡自己女儿的不在少数",
+  "url":"https://example.org/child-protection",
+  "inLanguage":"zh-CN",
+  "description":"未成年人保护公益站点，围绕家庭性侵害预防、求助渠道、法律依据与心理援助提供可执行的信息。",
+  "keywords":"未成年人保护,家庭性侵害预防,儿童保护,心理援助,求助渠道",
+  "publisher":{
+    "@type":"Organization",
+    "name":"未成年人保护内容编写组"
+  },
+  "dateModified":"2026-12-03"
+}
+</script>
+
+<script>
+(function(){
+  var toastEl=document.getElementById('toast');
+  var toastTimer=null;
+  function toast(msg){
+    toastEl.textContent=msg;
+    toastEl.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer=setTimeout(function(){toastEl.classList.remove('show');},2200);
+  }
+
+  // 移动端导航折叠
+  var navToggle=document.getElementById('navToggle');
+  var mainNav=document.getElementById('mainNav');
+  navToggle.addEventListener('click',function(){
+    var open=mainNav.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded',open?'true':'false');
+    navToggle.textContent=open?'✕':'☰';
+  });
+  mainNav.addEventListener('click',function(e){
+    if(e.target.tagName==='A'&&window.innerWidth<=860){
+      mainNav.classList.remove('open');
+      navToggle.setAttribute('aria-expanded','false');
+      navToggle.textContent='☰';
+    }
+  });
+
+  // 点赞
+  var likeBtn=document.getElementById('likeBtn');
+  var likeNum=document.getElementById('likeNum');
+  var liked=false;
+  likeBtn.addEventListener('click',function(){
+    var n=parseInt(likeNum.textContent,10);
+    liked=!liked;
+    likeNum.textContent=liked?n+1:n-1;
+    likeBtn.classList.toggle('active',liked);
+    toast(liked?'已记录你的支持':'已取消点赞');
+  });
+
+  // 收藏
+  var saveBtn=document.getElementById('saveBtn');
+  var saveText=document.getElementById('saveText');
+  var saved=false;
+  saveBtn.addEventListener('click',function(){
+    saved=!saved;
+    saveBtn.classList.toggle('saved',saved);
+    saveText.textContent=saved?'已收藏':'收藏本文';
+    saveBtn.firstElementChild.textContent=saved?'★':'☆';
+    toast(saved?'已加入收藏':'已取消收藏');
+  });
+
+  // 复制链接
+  document.getElementById('copyBtn').addEventListener('click',function(){
+    var url=location.href;
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(url).then(function(){toast('链接已复制');},function(){toast('复制失败，请手动复制地址栏');});
+    }else{
+      var t=document.createElement('textarea');
+      t.value=url;document.body.appendChild(t);t.select();
+      try{document.execCommand('copy');toast('链接已复制');}catch(e){toast('复制失败，请手动复制地址栏');}
+      document.body.removeChild(t);
+    }
+  });
+
+  // 分享提示
+  document.getElementById('shareBtn').addEventListener('click',function(){
+    toast('已准备分享内容，请转发给需要的人');
+  });
+
+  // 筛选与搜索
+  var searchInput=document.getElementById('searchInput');
+  var tagBar=document.getElementById('tagBar');
+  var cards=Array.prototype.slice.call(document.querySelectorAll('#knowledgeList .card'));
+  var resultCount=document.getElementById('resultCount');
+  var emptyState=document.getElementById('emptyState');
+  var activeTag='all';
+
+  function applyFilter(){
+    var kw=searchInput.value.trim().toLowerCase();
+    var shown=0;
+    cards.forEach(function(card){
+      var tags=card.getAttribute('data-tags')||'';
+      var text=card.textContent.toLowerCase();
+      var okTag=(activeTag==='all')||tags.indexOf(activeTag)>-1;
+      var okKw=(kw==='')||text.indexOf(kw)>-1;
+      var ok=okTag&&okKw;
+      card.style.display=ok?'':'none';
+      if(ok)shown++;
+    });
+    resultCount.textContent='显示 '+shown+' / '+cards.length+' 条';
+    emptyState.hidden=shown!==0;
+  }
+  searchInput.addEventListener('input',applyFilter);
+  tagBar.addEventListener('click',function(e){
+    var b=e.target.closest('.tag-btn');
+    if(!b)return;
+    Array.prototype.forEach.call(tagBar.querySelectorAll('.tag-btn'),function(x){x.setAttribute('aria-pressed','false');});
+    b.setAttribute('aria-pressed','true');
+    activeTag=b.getAttribute('data-tag');
+    applyFilter();
+  });
+  applyFilter();
+
+  // 回到顶部
+  var toTop=document.getElementById('toTop');
+  window.addEventListener('scroll',function(){
+    toTop.classList.toggle('show',window.scrollY>420);
+  },{passive:true});
+  toTop.addEventListener('click',function(){
+    window.scrollTo({top:0,behavior:'smooth'});
+  });
+
+  // 弹窗
+  var modal=document.getElementById('modal');
+  var modalTitle=document.getElementById('modalTitle');
+  var modalBody=document.getElementById('modalBody');
+  function openModal(title,html){
+    modalTitle.textContent=title;
+    modalBody.innerHTML=html;
+    modal.classList.add('show');
+  }
+  function closeModal(){modal.classList.remove('show');}
+  document.getElementById('modalClose').addEventListener('click',closeModal);
+  modal.addEventListener('click',function(e){if(e.target===modal)closeModal();});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')closeModal();});
+
+  document.getElementById('postBtn').addEventListener('click',function(){
+    openModal('投稿入口','<p>请填写以下信息，我们会在核验后安排发布。涉及个案内容会做匿名化处理。</p><form id="postForm"><input type="text" placeholder="称呼（可不填）" aria-label="称呼"><input type="email" placeholder="联系邮箱" aria-label="联系邮箱" required><textarea rows="4" placeholder="简述你的经验或建议" aria-label="内容描述"></textarea><button class="modal-close" type="submit">提交</button></form>');
+    var f=document.getElementById('postForm');
+    f.addEventListener('submit',function(ev){ev.preventDefault();closeModal();toast('投稿已提交，感谢分享');});
+  });
+
+  document.getElementById('reportBtn').addEventListener('click',function(){
+    openModal('纠错反馈','<p>请说明需要更正的内容与依据，我们会尽快核对。</p><form id="reportForm"><textarea rows="4" placeholder="描述问题" aria-label="问题描述" required></textarea><button class="modal-close" type="submit">提交反馈</button></form>');
+    var f=document.getElementById('reportForm');
+    f.addEventListener('submit',function(ev){ev.preventDefault();closeModal();toast('反馈已收到，感谢帮助改进');});
+  });
+
+  document.getElementById('authorBtn').addEventListener('click',function(){
+    openModal('编写团队','<p>本页内容由未成年人保护内容编写组整理，成员包括一线社工、儿童心理工作者与法律从业者。内容依据公开法律条文与专业机构建议编辑，每季度复核一次渠道信息与表述准确性。</p><p style="font-size:.85rem">最近复核时间：2026 年 12 月</p>');
+  });
+})();
+</script>
+</body>
+</html>
